@@ -1,0 +1,87 @@
+<!doctype html><html lang="fr-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Le CELI, comment ça marche vraiment · Mashi Moushkil</title><meta name="claude:viewport-fit-sides" content="cover"><meta name="description" content="Ce n&#x27;est pas un simple compte d&#x27;épargne : c&#x27;est une enveloppe."><meta property="og:title" content="Le CELI, comment ça marche vraiment · Mashi Moushkil"><meta property="og:description" content="Ce n&#x27;est pas un simple compte d&#x27;épargne : c&#x27;est une enveloppe."><meta property="og:image" content="https://mashimoushkil.github.io/img/partage.jpg"><meta property="og:url" content="https://mashimoushkil.github.io/capsules/le-celi.html"><meta property="og:type" content="website"><meta property="og:locale" content="fr_CA"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://mashimoushkil.github.io/capsules/le-celi.html"><link rel="icon" href="../img/logo.jpg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Metal+Mania&family=Oswald:wght@500;600;700&family=Patrick+Hand&display=swap"><style>
+/* Panneaux de manga sur papier : bordures d'encre épaisses, ombre décalée, rouge en accent unique */
+:root{--paper:#F4F1EA;--panel:#FFFFFF;--ink:#141414;--muted:#5C574F;--line:#D8D2C6;--red:#C8102E;--amber:#E3A21A;--on-red:#FFFFFF;
+--display:"Oswald","Arial Narrow",Arial,sans-serif;--brand:"Metal Mania","Oswald",serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--hand:"Patrick Hand","Comic Sans MS",cursive}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#121212;--panel:#1C1C1C;--ink:#ECE7DC;--muted:#ABA497;--line:#34322E;--red:#E5485E;--amber:#F0B43A;--on-red:#FFFFFF;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#121212;--panel:#1C1C1C;--ink:#ECE7DC;--muted:#ABA497;--line:#34322E;--red:#E5485E;--amber:#F0B43A;--on-red:#FFFFFF;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--body);background-image:radial-gradient(var(--line) 1px,transparent 1.2px);background-size:18px 18px}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.site{border-bottom:3px solid var(--ink);background:var(--paper)}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:52px;height:52px;border-radius:50%;border:2px solid var(--ink)}
+.brand b{display:block;font:400 1.75rem/1 var(--brand)}
+.brand small{display:block;font:700 .72rem/1.3 var(--display);letter-spacing:.12em;color:var(--red);text-transform:uppercase}
+nav.main{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav.main a{font:600 .95rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:6px 0;border-bottom:3px solid transparent}
+nav.main a:hover,nav.main a[aria-current]{border-color:var(--red)}
+main{padding-block:28px 56px;display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);text-transform:uppercase}
+h2{font-size:clamp(1.5rem,3.4vw,2.1rem);text-transform:uppercase}
+h3{font-size:1.25rem}
+p{margin:0;max-width:66ch}
+.chip{display:inline-block;align-self:flex-start;font:700 .78rem/1 var(--display);letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:6px 10px;border-radius:4px}
+.chip.red{background:var(--red);color:var(--on-red)}.chip.line{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.hand{font-family:var(--hand);font-size:1.45rem;line-height:1.3;color:var(--red)}
+.panel{background:var(--panel);border:3px solid var(--ink);border-radius:10px;box-shadow:6px 6px 0 var(--ink);padding:22px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero .ribbon{display:inline-block;background:var(--red);color:var(--on-red);font:700 clamp(.95rem,2.4vw,1.25rem)/1 var(--display);letter-spacing:.08em;text-transform:uppercase;padding:10px 16px;border-radius:6px;transform:rotate(-1.5deg);justify-self:start}
+.hero img{width:100%;max-width:340px;aspect-ratio:1;border-radius:50%;border:4px solid var(--ink);justify-self:center;box-shadow:8px 8px 0 var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.vid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:center;text-decoration:none;color:inherit}
+.vid .th{position:relative;display:block;border:3px solid var(--ink);border-radius:10px;overflow:hidden;aspect-ratio:16/9}
+.vid .th img{display:block;width:100%;height:100%;object-fit:cover}
+.vid .play{position:absolute;right:10px;top:10px;background:var(--red);color:var(--on-red);font:700 .9rem/1 var(--display);letter-spacing:.06em;padding:7px 10px;border-radius:6px}
+.vid h3{margin:0}.vid .n{font:700 .85rem/1 var(--display);letter-spacing:.08em;color:var(--red)}
+.vid:hover .th{box-shadow:5px 5px 0 var(--red)}
+.vids{display:grid;gap:18px}
+.short{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;text-decoration:none;color:inherit}.short img{width:150px;height:auto;aspect-ratio:9/16;object-fit:cover;border:3px solid var(--ink);border-radius:12px;display:block}.short:hover img{box-shadow:5px 5px 0 var(--red)}.short .n{font:700 .85rem/1 var(--display);letter-spacing:.08em;color:var(--red)}
+@media (max-width:720px){.vid{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 .95rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:12px 16px;border:3px solid var(--ink);border-radius:8px;background:var(--panel);box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.primary{background:var(--red);color:var(--on-red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px}
+.rub{display:flex;flex-direction:column;gap:8px;text-decoration:none}
+.rub .n{font:700 .8rem/1 var(--display);letter-spacing:.12em;color:var(--red)}
+.rub p{color:var(--muted);font-size:.98rem}
+.rub:hover{transform:translate(2px,2px);box-shadow:4px 4px 0 var(--ink)}
+.rules{counter-reset:r;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px;list-style:none;margin:0;padding:0}
+.rules li{counter-increment:r;border-top:3px solid var(--ink);padding-top:10px}
+.rules li::before{content:"Règle " counter(r);display:block;font:700 .78rem/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.myth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:3px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--panel)}
+.myth>div{padding:18px}.myth>div:first-child{border-right:3px solid var(--ink)}
+.myth .q{font-family:var(--hand);font-size:1.35rem;line-height:1.3}
+.tbl{overflow-x:auto;border:3px solid var(--ink);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{font:700 .85rem/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--paper)}
+tr:last-child td{border-bottom:0}
+.prog{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.prog li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.prog li span.t{flex:1;min-width:0}
+.prog .soon{font:600 .8rem/1 var(--display);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.note{border-left:6px solid var(--amber);padding:12px 16px;background:var(--panel);border-radius:0 8px 8px 0}
+.measure{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.measure .k{font:700 2.4rem/1 var(--display);color:var(--red);font-variant-numeric:tabular-nums}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+ul.src{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:.95rem}
+footer.site{border-top:3px solid var(--ink);background:var(--panel)}
+footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;padding-block:24px;font-size:.92rem;color:var(--muted)}
+footer.site p{max-width:60ch}
+.mail{font-family:var(--body);user-select:all;color:var(--ink);font-weight:600}
+@media (max-width:720px){.hero{grid-template-columns:1fr}.hero img{max-width:220px;order:-1}.myth{grid-template-columns:1fr}.myth>div:first-child{border-right:0;border-bottom:3px solid var(--ink)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><header class="site"><div class="wrap"><a class="brand" href="../index.html"><img src="../img/logo.jpg" alt=""><span><b>Mashi Moushkil</b><small>Pas de problème · on t'explique tout</small></span></a><nav class="main" aria-label="Navigation principale"><a href="../index.html#rubriques" aria-current=page>Rubriques</a><a href="../actualite/budget-federal-2026.html">Actualité</a><a href="../outils.html">Outils</a><a href="../a-propos.html">À propos</a></nav></div></header>
+<main class="wrap"><section class="stack"><span class="chip red">Capsule · Épargne et placement</span><h1>Le CELI, comment ça marche vraiment</h1><p class="hand">Ce n&#x27;est pas un simple compte d&#x27;épargne : c&#x27;est une enveloppe.</p></section>
+<section class="stack"><a class="panel vid" href="https://youtu.be/mYFlAhnAytU"><span class="th"><img src="../img/videos/c2-celi.jpg" alt="" loading="lazy" width="640" height="360"><span class="play">▶ 2 min 04</span></span><span class="stack"><span class="chip red">Vidéo · 2 min 04</span><h3>Le CELI, comment ça marche vraiment</h3><p>Les droits, ce que tu mets dedans, le piège des retraits et l&#x27;avantage oublié.</p><span class="n">VOIR SUR YOUTUBE →</span></span></a></section>
+<section class="stack"><h2>En résumé</h2><div class="grid"><div class="panel stack"><h3><span class="chip red">1</span> Les droits</h3><p>Dès 18 ans, si tu résides au Canada et que tu as un numéro d&#x27;assurance sociale, tu accumules des droits chaque année, même sans compte. Quelqu&#x27;un qui avait 18 ans en 2009 et qui a toujours vécu ici a 109 000 $ de droits en 2026 ; Sara, arrivée en 2021, en a 39 500 $.</p></div><div class="panel stack"><h3><span class="chip red">2</span> Une enveloppe</h3><p>Compte d&#x27;épargne, CPG (certificats de placement garanti), fonds, actions : les intérêts et les gains sont à l&#x27;abri de l&#x27;impôt. 10 000 $ pendant 20 ans donnent environ 14 900 $ à 2 % par année, et environ 26 500 $ à 5 %. Un rendement plus élevé vient avec plus de risque, et rien n&#x27;est garanti.</p></div><div class="panel stack"><h3><span class="chip red">3</span> Les retraits</h3><p>Tu peux retirer quand tu veux, sans impôt ; le montant retiré te revient en droits le 1er janvier suivant. Le piège : le remettre la même année sans droits disponibles. La pénalité est de 1 % par mois sur l&#x27;excédent : 120 $ pour Adam, qui a remis 2 000 $ de trop pendant 6 mois.</p></div><div class="panel stack"><h3><span class="chip red">+</span> L&#x27;avantage oublié</h3><p>Les retraits du CELI ne comptent pas dans ton revenu : ils ne réduisent ni tes prestations, ni tes crédits d&#x27;impôt, ni ta pension à la retraite.</p></div></div></section>
+<section class="panel stack"><h2>Fais tes propres calculs</h2><div class="btns"><a class="btn" href="../outils/droits-celi.html">Droits au CELI</a><a class="btn" href="../outils/celi-ou-reer.html">CELI ou REER ?</a></div></section>
+<section class="stack"><h3>Références officielles</h3><ul class="src"><li><a href="https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/compte-epargne-libre-impot/cotiser/calculer-droits.html">CELI · Calculer vos droits de cotisation (ARC)</a></li><li><a href="https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/compte-epargne-libre-impot/cotiser/en-trop.html">CELI · Si vous cotisez en trop (ARC)</a></li><li><a href="https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/compte-epargne-libre-impot/retirer.html">CELI · Retirer un montant (ARC)</a></li><li><a href="https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/compte-epargne-libre-impot/types-placements.html">CELI · Types de placements admissibles (ARC)</a></li></ul><p style="color:var(--muted);font-size:.92rem">Règles vérifiées le 27 novembre 2026. Information générale, pas des conseils : ta situation peut être différente.</p></section></main>
+<footer class="site"><div class="wrap"><p><strong style="color:var(--ink)">Information générale seulement.</strong> Mashi Moushkil n'est ni conseiller financier, ni comptable, ni fiscaliste, ni avocat, et ne vend aucun produit financier. Rien sur ce site n'est un conseil financier, fiscal ou juridique personnalisé. Les règles et les montants changent : vérifie toujours la source officielle. Recherche assistée par IA, chaque chiffre vérifié avant publication.</p>
+<div class="stack" style="gap:6px"><span id="mm-visites" class="chip" hidden></span><span>Contact : <span class="mail">mmoushkil@gmail.com</span></span><span><a href="https://www.youtube.com/@mashimoushkil">YouTube</a> · <a href="https://www.instagram.com/mashimoushkil">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61596326894950">Facebook</a> · <a href="https://www.tiktok.com/@mashimoushkil">TikTok</a></span></div></div></footer>
+<script data-goatcounter="https://mashimoushkil.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>fetch("https://mashimoushkil.goatcounter.com/counter/TOTAL.json").then(r=>r.ok?r.json():null).then(d=>{if(!d)return;const e=document.getElementById("mm-visites");e.textContent=d.count.replace(/[,  ]/g," ")+" visites depuis le lancement";e.hidden=false}).catch(()=>{})</script></body></html>
