@@ -1,0 +1,274 @@
+<!doctype html><html lang="fr-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Simulateur d&#x27;épargne et d&#x27;objectif · Mashi Moushkil</title><meta name="claude:viewport-fit-sides" content="cover"><meta name="description" content="Combien tu auras, combien mettre par mois pour atteindre un objectif, et l&#x27;effet du rendement, des frais et de l&#x27;inflation."><meta property="og:title" content="Simulateur d&#x27;épargne et d&#x27;objectif · Mashi Moushkil"><meta property="og:description" content="Combien tu auras, combien mettre par mois pour atteindre un objectif, et l&#x27;effet du rendement, des frais et de l&#x27;inflation."><meta property="og:image" content="https://mashimoushkil.github.io/img/partage.jpg"><meta property="og:url" content="https://mashimoushkil.github.io/outils/epargne-objectif.html"><meta property="og:type" content="website"><meta property="og:locale" content="fr_CA"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://mashimoushkil.github.io/outils/epargne-objectif.html"><link rel="icon" href="../img/logo.jpg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Metal+Mania&family=Oswald:wght@500;600;700&family=Patrick+Hand&display=swap"><style>
+/* Panneaux de manga sur papier : bordures d'encre épaisses, ombre décalée, rouge en accent unique */
+:root{--paper:#F4F1EA;--panel:#FFFFFF;--ink:#141414;--muted:#5C574F;--line:#D8D2C6;--red:#C8102E;--amber:#E3A21A;--on-red:#FFFFFF;
+--display:"Oswald","Arial Narrow",Arial,sans-serif;--brand:"Metal Mania","Oswald",serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--hand:"Patrick Hand","Comic Sans MS",cursive}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#121212;--panel:#1C1C1C;--ink:#ECE7DC;--muted:#ABA497;--line:#34322E;--red:#E5485E;--amber:#F0B43A;--on-red:#FFFFFF;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#121212;--panel:#1C1C1C;--ink:#ECE7DC;--muted:#ABA497;--line:#34322E;--red:#E5485E;--amber:#F0B43A;--on-red:#FFFFFF;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--body);background-image:radial-gradient(var(--line) 1px,transparent 1.2px);background-size:18px 18px}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.site{border-bottom:3px solid var(--ink);background:var(--paper)}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:52px;height:52px;border-radius:50%;border:2px solid var(--ink)}
+.brand b{display:block;font:400 1.75rem/1 var(--brand)}
+.brand small{display:block;font:700 .72rem/1.3 var(--display);letter-spacing:.12em;color:var(--red);text-transform:uppercase}
+nav.main{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav.main a{font:600 .95rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:6px 0;border-bottom:3px solid transparent}
+nav.main a:hover,nav.main a[aria-current]{border-color:var(--red)}
+main{padding-block:28px 56px;display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);text-transform:uppercase}
+h2{font-size:clamp(1.5rem,3.4vw,2.1rem);text-transform:uppercase}
+h3{font-size:1.25rem}
+p{margin:0;max-width:66ch}
+.chip{display:inline-block;align-self:flex-start;font:700 .78rem/1 var(--display);letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:6px 10px;border-radius:4px}
+.chip.red{background:var(--red);color:var(--on-red)}.chip.line{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.hand{font-family:var(--hand);font-size:1.45rem;line-height:1.3;color:var(--red)}
+.panel{background:var(--panel);border:3px solid var(--ink);border-radius:10px;box-shadow:6px 6px 0 var(--ink);padding:22px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero .ribbon{display:inline-block;background:var(--red);color:var(--on-red);font:700 clamp(.95rem,2.4vw,1.25rem)/1 var(--display);letter-spacing:.08em;text-transform:uppercase;padding:10px 16px;border-radius:6px;transform:rotate(-1.5deg);justify-self:start}
+.hero img{width:100%;max-width:340px;aspect-ratio:1;border-radius:50%;border:4px solid var(--ink);justify-self:center;box-shadow:8px 8px 0 var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.vid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:center;text-decoration:none;color:inherit}
+.vid .th{position:relative;display:block;border:3px solid var(--ink);border-radius:10px;overflow:hidden;aspect-ratio:16/9}
+.vid .th img{display:block;width:100%;height:100%;object-fit:cover}
+.vid .play{position:absolute;right:10px;top:10px;background:var(--red);color:var(--on-red);font:700 .9rem/1 var(--display);letter-spacing:.06em;padding:7px 10px;border-radius:6px}
+.vid h3{margin:0}.vid .n{font:700 .85rem/1 var(--display);letter-spacing:.08em;color:var(--red)}
+.vid:hover .th{box-shadow:5px 5px 0 var(--red)}
+.vids{display:grid;gap:18px}
+.short{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;text-decoration:none;color:inherit}.short img{width:150px;height:auto;aspect-ratio:9/16;object-fit:cover;border:3px solid var(--ink);border-radius:12px;display:block}.short:hover img{box-shadow:5px 5px 0 var(--red)}.short .n{font:700 .85rem/1 var(--display);letter-spacing:.08em;color:var(--red)}
+@media (max-width:720px){.vid{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 .95rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:12px 16px;border:3px solid var(--ink);border-radius:8px;background:var(--panel);box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.primary{background:var(--red);color:var(--on-red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px}
+.rub{display:flex;flex-direction:column;gap:8px;text-decoration:none}
+.rub .n{font:700 .8rem/1 var(--display);letter-spacing:.12em;color:var(--red)}
+.rub p{color:var(--muted);font-size:.98rem}
+.rub:hover{transform:translate(2px,2px);box-shadow:4px 4px 0 var(--ink)}
+.rules{counter-reset:r;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px;list-style:none;margin:0;padding:0}
+.rules li{counter-increment:r;border-top:3px solid var(--ink);padding-top:10px}
+.rules li::before{content:"Règle " counter(r);display:block;font:700 .78rem/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.myth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:3px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--panel)}
+.myth>div{padding:18px}.myth>div:first-child{border-right:3px solid var(--ink)}
+.myth .q{font-family:var(--hand);font-size:1.35rem;line-height:1.3}
+.tbl{overflow-x:auto;border:3px solid var(--ink);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{font:700 .85rem/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--paper)}
+tr:last-child td{border-bottom:0}
+.prog{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.prog li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.prog li span.t{flex:1;min-width:0}
+.prog .soon{font:600 .8rem/1 var(--display);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.note{border-left:6px solid var(--amber);padding:12px 16px;background:var(--panel);border-radius:0 8px 8px 0}
+.measure{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.measure .k{font:700 2.4rem/1 var(--display);color:var(--red);font-variant-numeric:tabular-nums}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+ul.src{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:.95rem}
+footer.site{border-top:3px solid var(--ink);background:var(--panel)}
+footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;padding-block:24px;font-size:.92rem;color:var(--muted)}
+footer.site p{max-width:60ch}
+.mail{font-family:var(--body);user-select:all;color:var(--ink);font-weight:600}
+@media (max-width:720px){.hero{grid-template-columns:1fr}.hero img{max-width:220px;order:-1}.myth{grid-template-columns:1fr}.myth>div:first-child{border-right:0;border-bottom:3px solid var(--ink)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><header class="site"><div class="wrap"><a class="brand" href="../index.html"><img src="../img/logo.jpg" alt=""><span><b>Mashi Moushkil</b><small>Pas de problème · on t'explique tout</small></span></a><nav class="main" aria-label="Navigation principale"><a href="../index.html#rubriques">Rubriques</a><a href="../actualite/budget-federal-2026.html">Actualité</a><a href="../outils.html" aria-current=page>Outils</a><a href="../a-propos.html">À propos</a></nav></div></header>
+<main class="wrap"><style>
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+@media (max-width:820px){.tool{grid-template-columns:minmax(0,1fr)}}
+form.panel label{display:flex;flex-direction:column;gap:6px;font:600 .95rem/1.3 var(--body)}
+form.panel label small{font-weight:400;color:var(--muted)}
+form.panel input,form.panel select{font:500 1.05rem/1.2 var(--body);padding:10px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);width:100%;font-variant-numeric:tabular-nums}
+form.panel .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}form.panel label,form.panel select{min-width:0;max-width:100%}form.panel{min-width:0}
+@media (max-width:480px){form.panel .row{grid-template-columns:minmax(0,1fr)}}
+.check{flex-direction:row!important;align-items:center}
+.check input{width:auto!important}
+.big{font:700 clamp(2.2rem,6vw,3.2rem)/1 var(--display);color:var(--red);font-variant-numeric:tabular-nums}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;font-variant-numeric:tabular-nums}
+.kv span:nth-child(even){text-align:right;font-weight:700}
+.kv .tot{border-top:2px solid var(--ink);padding-top:6px}
+details summary{cursor:pointer;font:700 .95rem/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase}
+.tbl{overflow-x:auto;max-width:100%}.tbl td+td{white-space:nowrap}.tbl table{min-width:0}@media (max-width:480px){.tbl td,.tbl th{padding:6px 6px;font-size:.85rem}}.tbl td,.tbl th{padding:8px 10px;font-variant-numeric:tabular-nums}
+.lecture{border-left:6px solid var(--ink);padding:10px 14px;background:var(--paper);border-radius:0 8px 8px 0}.lecture p{margin:.4em 0}.lecture>strong{font:700 .85rem/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase}figure svg{overflow:visible}
+.warn{border-left:6px solid var(--red);padding:10px 14px;background:var(--panel);border-radius:0 8px 8px 0}
+</style>
+<section class="stack"><span class="chip red">Outil · information générale</span><h1>Simulateur d&#x27;épargne et d&#x27;objectif</h1><p>Trois questions, un outil : combien j'aurai à la fin, combien je dois mettre chaque mois pour atteindre mon objectif, et quelle différence fait le rendement. Cet outil ne dépend d'aucun compte : pour les règles du CELI, du REER ou du REEE, utilise les outils spécialisés.</p></section>
+<section class="tool"><form class="panel stack" id="f" onsubmit="event.preventDefault()"><style>
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+form.panel .seg label{flex-direction:row;justify-content:center;align-items:center;padding:10px 4px;cursor:pointer;font:700 .85rem/1.1 var(--display);letter-spacing:.05em;text-transform:uppercase;text-align:center;position:relative}
+.seg label+label{border-left:2px solid var(--ink)}
+.seg input{position:absolute;opacity:0;width:1px!important;height:1px}
+.seg label:has(input:checked){background:var(--ink);color:var(--paper)}
+.seg label:has(input:focus-visible){outline:3px solid var(--red);outline-offset:-5px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:520px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{border:2px solid var(--ink);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-variant-numeric:tabular-nums}
+.card b{font:700 1.5rem/1.1 var(--display);color:var(--red)}.card small{color:var(--muted)}
+.mini{font-size:.85rem;color:var(--muted);margin:0}
+.plus a{display:inline-block;margin:4px 8px 0 0}
+</style><div class="seg" role="radiogroup" aria-label="Ce que tu veux faire">
+<label><input type="radio" name="mode" value="proj" checked>Projection</label>
+<label><input type="radio" name="mode" value="obj">Objectif</label>
+<label><input type="radio" name="mode" value="comp">Comparer</label></div>
+<p class="mini" id="aide"></p>
+<div class="row" id="f_obj"><label>Mon objectif<input id="goal" type="number" min="0" step="1000" value="50000" inputmode="numeric"></label>
+<label>Je cherche<select id="quoi"><option value="cot">la cotisation par mois</option><option value="duree">le temps nécessaire</option><option value="taux">le rendement nécessaire</option></select></label></div>
+<div class="row"><label>Montant de départ<input id="p0" type="number" min="0" step="500" value="17000" inputmode="numeric"><small>0 si tu pars de zéro.</small></label>
+<label id="f_c">Cotisation par mois<input id="cm" type="number" min="0" step="25" value="230" inputmode="numeric"></label></div>
+<div class="row"><label id="f_r">Rendement annuel (%)<input id="tx" type="number" min="0" max="20" step="0.25" value="6" inputmode="decimal"></label>
+<label id="f_n">Durée (années)<input id="ans" type="number" min="1" max="60" value="5" inputmode="numeric"></label></div>
+<div id="f_3" class="stack" style="gap:8px"><span style="font:600 .95rem/1.3 var(--body)">Trois rendements à comparer (%)</span>
+<div class="row" style="grid-template-columns:repeat(3,minmax(0,1fr))"><label><input id="t1" type="number" min="0" max="20" step="0.25" value="4" inputmode="decimal" aria-label="Rendement 1"></label><label><input id="t2" type="number" min="0" max="20" step="0.25" value="6" inputmode="decimal" aria-label="Rendement 2"></label><label><input id="t3" type="number" min="0" max="20" step="0.25" value="8" inputmode="decimal" aria-label="Rendement 3"></label></div></div>
+<details><summary>Options avancées</summary><div class="stack" style="margin-top:12px">
+<div class="row"><label>Hausse des cotisations par année (%)<input id="idx" type="number" min="0" max="20" step="0.5" value="0" inputmode="decimal"><small>Par exemple 3 % si tu suis tes hausses de salaire.</small></label>
+<label>Plafond de la cotisation par mois<input id="cap" type="number" min="0" step="50" value="0" inputmode="numeric"><small>0 = pas de plafond.</small></label></div>
+<label>Cotiser seulement pendant (années)<input id="nc" type="number" min="0" max="60" value="0" inputmode="numeric"><small>Ensuite, l'argent continue de fructifier sans nouvelles cotisations. 0 = toute la durée.</small></label>
+<div class="row"><label>Frais annuels (%)<input id="fee" type="number" min="0" max="5" step="0.05" value="0" inputmode="decimal"><small>Frais de gestion d'un fonds, par exemple 0,25 % à 2 %.</small></label>
+<label>Inflation par année (%)<input id="inf" type="number" min="0" max="10" step="0.1" value="0" inputmode="decimal"><small>2 % = cible de la Banque du Canada. Affiche la valeur en dollars d'aujourd'hui.</small></label></div>
+</div></details></form><div class="panel stack" id="out" aria-live="polite"><p id="lab" style="margin:0"></p><div class="big" id="r"></div><div class="kv" id="kv"></div><div class="cards" id="cards"></div>
+<figure id="g" style="margin:0"></figure>
+<div class="lecture"><strong>Ce que ça veut dire</strong><div id="lec"></div></div>
+<details><summary>Tableau année par année</summary><div class="tbl"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div></details>
+<div class="plus"><strong style="font:700 .85rem/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase">Aller plus loin</strong><br><a href="celi-ou-reer.html">CELI ou REER ?</a><a href="subventions-reee.html">Subventions du REEE</a><a href="droits-celi.html">Droits au CELI</a><a href="droits-reer.html">Droits au REER</a></div>
+<p class="mini"><strong>Outil éducatif.</strong> Projection à rendement constant : les vrais rendements varient d'une année à l'autre, et peuvent être négatifs. Ce n'est pas un conseil financier.</p></div></section>
+<section class="stack"><h2>Comment c'est calculé</h2><p><strong>Calcul mois par mois.</strong> Le rendement annuel est converti en taux mensuel équivalent : (1 + rendement)<sup>1/12</sup> − 1. Ainsi, 6 % par année donne environ 0,487 % par mois, et 12 mois à ce taux font exactement 6 %. Chaque mois, le solde rapporte des intérêts, puis la cotisation est ajoutée (en fin de mois).</p>
+<p><strong>Frais.</strong> Ils sont retirés du rendement : 6 % de rendement avec 1 % de frais, c'est un calcul à 5 %.</p>
+<p><strong>Hausse des cotisations.</strong> La cotisation mensuelle augmente une fois par année du pourcentage choisi, sans dépasser le plafond.</p>
+<p><strong>Dollars d'aujourd'hui.</strong> La valeur future est divisée par (1 + inflation)<sup>années</sup> : c'est ce qu'elle permettrait d'acheter aux prix d'aujourd'hui.</p>
+<p><strong>Objectif.</strong> L'outil cherche, par essais successifs, la cotisation, la durée (au mois près) ou le rendement qui permet d'atteindre ton objectif avec les autres paramètres.</p>
+<p><strong>Exemple de vérification :</strong> 17 000 $ au départ et 230 $ par mois à 6 % pendant 5 ans donnent 38 732 $ : 30 800 $ versés et 7 932 $ d'intérêts.</p></section>
+<div class="warn stack"><strong>Limites de l'outil</strong><p>Cet outil ne connaît aucun compte en particulier : il ne calcule ni l'impôt, ni les plafonds de cotisation, ni les subventions. Selon l'endroit où tu places ton argent, le résultat change : dans un compte non enregistré, les intérêts sont imposables ; dans un CELI, ils ne le sont pas, mais tes cotisations sont limitées par tes droits ; dans un REER, les retraits sont imposables ; dans un REEE, le gouvernement ajoute des subventions. Utilise les outils spécialisés pour ces règles.</p>
+<p>Un rendement constant est une simplification : en réalité, les placements montent et descendent, et un rendement plus élevé vient avec plus de risque. Un rendement passé ne garantit pas un rendement futur.</p><p>C'est une estimation à titre indicatif, pour t'aider à comprendre et à comparer : pas un conseil personnalisé. Mashi Moushkil n'est ni conseiller financier, ni comptable, ni fiscaliste, et ne vend aucun produit. Les chiffres officiels sont ceux des organismes cités ; pour une décision importante, consulte un professionnel autorisé.</p></div>
+<section class="stack"><h3>Sources (vérifiées le 24 novembre 2026)</h3><ul class="src"><li><a href="https://www.canada.ca/fr/agence-consommation-matiere-financiere/services/activites-bancaires/comptes-bancaires/compte-epargne.html">ACFC – Comptes d&#x27;épargne et intérêts composés</a></li><li><a href="https://www.canada.ca/fr/services/finance/outils.html">Gouvernement du Canada – Calculatrices et outils financiers</a></li><li><a href="https://www.canada.ca/fr/ministere-finances/nouvelles/2021/12/declaration-commune-du-gouvernement-du-canada-et-de-la-banque-du-canada-concernant-le-renouvellement-du-cadre-de-politique-monetaire.html">Ministère des Finances et Banque du Canada – Renouvellement du cadre de politique monétaire (cible d&#x27;inflation de 2 %)</a></li></ul></section>
+<nav class="pager"><a class="btn" href="../outils.html">← Tous les outils</a></nav>
+<script>const $=n=>n.toLocaleString('fr-CA',{maximumFractionDigits:0})+' $';const $2=n=>n.toLocaleString('fr-CA',{minimumFractionDigits:2,maximumFractionDigits:2})+' $';const v=id=>Number(document.getElementById(id).value)||0;/* Mashi Moushkil · moteur d'impôt simplifié 2026 (Québec et Ontario), une personne seule, revenus d'emploi.
+   Paramètres vérifiés le 24 novembre 2026 : ARC, Revenu Québec, Retraite Québec, EDSC, RCGT (tables 2026). */
+const P26={
+ fed:{br:[[58523,.14],[117045,.205],[181440,.26],[258482,.29],[Infinity,.33]],cr:.14,bpaMax:16452,bpaMin:14829,bpaA:181440,bpaB:258482,emp:1501,abQC:.165},
+ qc:{br:[[54345,.14],[108680,.19],[132245,.24],[Infinity,.2575]],cr:.14,bpa:18952,workMax:1450,workRate:.06},
+ on:{br:[[53891,.0505],[107785,.0915],[150000,.1116],[220000,.1216],[Infinity,.1316]],cr:.0505,bpa:12989,s1:5818,s2:7446},
+ cpp:{max:74600,ex:3500,base:.0495,add1:.01,max2:85000,r2:.04},
+ qpp:{max:74600,ex:3500,base:.053,add1:.01,max2:85000,r2:.04},
+ ei:{max:68900,on:.0163,qc:.013},qpip:{max:103000,r:.0043}
+};
+function bracketTax(x,br){let t=0,lo=0;for(const[hi,r]of br){if(x>lo)t+=(Math.min(x,hi)-lo)*r;lo=hi}return t}
+function ohp(x){if(x<=20000)return 0;if(x<=25000)return .06*(x-20000);if(x<=36000)return 300;if(x<=38500)return 300+.06*(x-36000);if(x<=48000)return 450;
+ if(x<=48600)return 450+.25*(x-48000);if(x<=72000)return 600;if(x<=72600)return 600+.25*(x-72000);if(x<=200000)return 750;if(x<=200600)return 750+.25*(x-200000);return 900}
+/* prov : 'qc' ou 'on' ; emploi : revenu d'emploi brut ; autre : autres revenus imposables (retraite, etc.) ; reer : cotisation REER déduite */
+function impot(prov,emploi,autre=0,reer=0){
+ const Q=prov==='qc',R=Q?P26.qpp:P26.cpp,pens=Math.max(0,Math.min(emploi,R.max)-R.ex);
+ const rBase=R.base*pens,rAdd=R.add1*pens,r2=R.r2*Math.max(0,Math.min(emploi,R.max2)-R.max);
+ const ae=Math.min(emploi,P26.ei.max)*(Q?P26.ei.qc:P26.ei.on),rqap=Q?Math.min(emploi,P26.qpip.max)*P26.qpip.r:0;
+ const net=Math.max(0,emploi+autre-rAdd-r2-reer);
+ const F=P26.fed,bpa=net<=F.bpaA?F.bpaMax:net>=F.bpaB?F.bpaMin:F.bpaMax-(F.bpaMax-F.bpaMin)*(net-F.bpaA)/(F.bpaB-F.bpaA);
+ let fed=Math.max(0,bracketTax(net,F.br)-F.cr*(bpa+rBase+ae+rqap+Math.min(emploi,F.emp)));
+ const abat=Q?fed*F.abQC:0;fed-=abat;
+ let prov_=0,sur=0,sante=0,trav=0;
+ if(Q){trav=Math.min(P26.qc.workMax,P26.qc.workRate*emploi);prov_=Math.max(0,bracketTax(Math.max(0,net-trav),P26.qc.br)-P26.qc.cr*P26.qc.bpa)}
+ else{const O=P26.on,b=Math.max(0,bracketTax(net,O.br)-O.cr*(O.bpa+rBase+ae));sur=.2*Math.max(0,b-O.s1)+.36*Math.max(0,b-O.s2);prov_=b+sur;sante=ohp(net)}
+ const cot=rBase+rAdd+r2+ae+rqap,total=fed+prov_+sante;
+ return{brut:emploi+autre,net,fed,abat,prov:prov_,sur,sante,trav,rBase,rAdd,r2,ae,rqap,cot,impots:total,dispo:emploi+autre-reer-cot-total};
+}
+function tauxMarginal(prov,emploi,autre=0){const a=impot(prov,emploi,autre),b=impot(prov,emploi+100,autre);return((b.impots+b.cot)-(a.impots+a.cot))/100}
+function tauxMarginalImpot(prov,emploi,autre=0){const a=impot(prov,emploi,autre),b=impot(prov,emploi,autre+100);return(b.impots-a.impots)/100}
+function remboursementReer(prov,emploi,g){return impot(prov,emploi).impots-impot(prov,emploi,0,g).impots}
+/* Hypothèque canadienne : taux composé semestriellement */
+function tauxPeriode(tauxAnnuel,parAn){return Math.pow(1+tauxAnnuel/2,2/parAn)-1}
+function paiement(capital,tauxAnnuel,ans,parAn=12){const i=tauxPeriode(tauxAnnuel,parAn),n=ans*parAn;return i===0?capital/n:capital*i/(1-Math.pow(1+i,-n))}
+function primeSCHL(prix,mise){const p=mise/prix;if(p>=.2||prix>=1500000)return 0;return(prix-mise)*(p>=.15?.028:p>=.10?.031:.04)}
+function miseMinimale(prix){return prix>=1500000?.2*prix:prix<=500000?.05*prix:25000+.1*(prix-500000)}
+/* Petits graphiques SVG sans bibliothèque, aux couleurs du site (variables CSS). */
+const KS=z=>{const a=Math.abs(z);return a>=1e6?(z/1e6).toLocaleString('fr-CA',{maximumFractionDigits:2})+' M$':a>=1e3?(z/1e3).toLocaleString('fr-CA',{maximumFractionDigits:a>=1e4?0:1})+' k$':Math.round(z)+' $'};
+function niceStep(span,k){const st=10**Math.floor(Math.log10(span/k||1));return[1,2,2.5,5,10].map(m=>m*st).find(s=>span/s<=k)||st*10}
+function chartBox(id){const el=document.getElementById(id),W=Math.max(320,el.clientWidth||640);return{el,W}}
+/* S : [{nom,coul,data:[y0,y1,...], tirets}] ; o : {xl:i=>label, pas:5, fmt, vline:{x,txt}, pts:[{x,y,txt}], cap} */
+function lineChart(id,S,o={}){const{el,W}=chartBox(id),H=W<500?250:290,l=62,r=W<500?84:110,tp=18,bt=32,n=Math.max(...S.map(s=>s.data.length))-1,f=o.fmt||KS;
+ const all=S.flatMap(s=>s.data),mn0=Math.min(0,...all),mx0=Math.max(...all,1),st=niceStep(mx0-mn0,5),mn=Math.floor(mn0/st)*st,mx=Math.ceil(mx0/st)*st;
+ const X=i=>l+(W-l-r)*i/Math.max(1,n),Y=z=>tp+(H-tp-bt)*(1-(z-mn)/(mx-mn||1));let g='';
+ for(let z=mn;z<=mx+st/2;z+=st)g+=`<line x1="${l}" x2="${W-r}" y1="${Y(z)}" y2="${Y(z)}" stroke="var(--line)"/><text x="${l-8}" y="${Y(z)+4}" text-anchor="end">${f(z)}</text>`;
+ const pas=o.pas||(n>20||W<500?Math.ceil(n/4/5)*5||1:5);for(let i=0;i<=n;i+=pas)g+=`<text x="${X(i)}" y="${H-10}" text-anchor="middle">${o.xl?o.xl(i):i}</text>`;
+ if(o.vline&&o.vline.x<=n)g+=`<line x1="${X(o.vline.x)}" x2="${X(o.vline.x)}" y1="${tp}" y2="${H-bt}" stroke="var(--muted)" stroke-dasharray="4 4"/><text x="${X(o.vline.x)+(o.vline.x>n/2?-6:6)}" y="${tp+10}" text-anchor="${o.vline.x>n/2?'end':'start'}">${o.vline.txt}</text>`;
+ const ends=S.map(s=>({s,y:Y(s.data[s.data.length-1])})).sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<32)ends[i].y=ends[i-1].y+32;
+ for(const s of S)g+=`<polyline fill="none" stroke="${s.coul}" stroke-width="3.5" stroke-linejoin="round" ${s.tirets?'stroke-dasharray="7 5"':''} points="${s.data.map((z,i)=>X(i)+','+Y(z)).join(' ')}"/><circle cx="${X(s.data.length-1)}" cy="${Y(s.data[s.data.length-1])}" r="5" fill="${s.coul}"/>`;
+ for(const e of ends)g+=`<text x="${X(e.s.data.length-1)+10}" y="${e.y+4}" fill="${e.s.coul}" font-weight="700">${e.s.nom}</text><text x="${X(e.s.data.length-1)+10}" y="${e.y+18}" fill="${e.s.coul}">${f(e.s.data[e.s.data.length-1])}</text>`;
+ for(const p of o.pts||[])g+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/><text x="${X(p.x)+(p.x>n*.6?-10:10)}" y="${Y(p.y)-10}" text-anchor="${p.x>n*.6?'end':'start'}" fill="var(--ink)" font-weight="700">${p.txt}</text>`;
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" style="font:600 12px/1 var(--body);fill:var(--muted);display:block">${g}</svg>`+(o.cap?`<figcaption style="color:var(--muted);font-size:.9rem">${o.cap}</figcaption>`:'')}
+/* Barres horizontales : items [{nom,val,coul,txt}] */
+function hBars(id,items,o={}){const{el,W}=chartBox(id),lw=Math.min(170,W*.36),rh=40,H=items.length*rh+8,mx=Math.max(...items.map(i=>Math.abs(i.val)),1),bw=W-lw-90;let g='';
+ items.forEach((it,k)=>{const y=k*rh+6,w=Math.max(2,bw*Math.abs(it.val)/mx);g+=`<text x="${lw-10}" y="${y+19}" text-anchor="end" fill="var(--ink)">${it.nom}</text><rect x="${lw}" y="${y}" width="${w}" height="26" rx="4" fill="${it.coul}"/><text x="${lw+w+8}" y="${y+18}" fill="var(--ink)" font-weight="700">${it.txt||(o.fmt||KS)(it.val)}</text>`});
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" style="font:600 13px/1 var(--body);display:block">${g}</svg>`+(o.cap?`<figcaption style="color:var(--muted);font-size:.9rem">${o.cap}</figcaption>`:'')}
+/* Une barre découpée en parts : parts [{nom,val,coul}] */
+function partBar(id,parts,o={}){const{el,W}=chartBox(id),tot=parts.reduce((a,p)=>a+Math.max(0,p.val),0)||1;let x=0,g='',leg='';
+ for(const p of parts){const w=W*Math.max(0,p.val)/tot;g+=`<rect x="${x}" y="0" width="${w}" height="34" fill="${p.coul}"/>`+(w>46?`<text x="${x+w/2}" y="22" text-anchor="middle" fill="${p.txtc||'#fff'}" font-weight="700">${Math.round(100*p.val/tot)} %</text>`:'');x+=w;
+  leg+=`<span style="display:inline-flex;align-items:center;gap:6px;margin:0 14px 4px 0"><i style="width:12px;height:12px;border-radius:3px;background:${p.coul};display:inline-block"></i>${p.nom}</span>`}
+ el.innerHTML=`<svg viewBox="0 0 ${W} 34" width="100%" role="img" style="font:600 13px/1 var(--body);display:block;border-radius:6px">${g}</svg><figcaption style="font-size:.9rem;margin-top:8px">${leg}</figcaption>`}
+/* Barres verticales empilées : xs labels, S [{nom,coul,data}] */
+function stackBars(id,xs,S,o={}){const{el,W}=chartBox(id),H=W<500?230:270,l=62,r=10,tp=10,bt=30,n=xs.length,tot=xs.map((_,i)=>S.reduce((a,s)=>a+s.data[i],0)),st=niceStep(Math.max(...tot,1),5),mx=Math.ceil(Math.max(...tot,1)/st)*st;
+ const bw=(W-l-r)/n,Y=z=>tp+(H-tp-bt)*(1-z/mx);let g='';for(let z=0;z<=mx+st/2;z+=st)g+=`<line x1="${l}" x2="${W-r}" y1="${Y(z)}" y2="${Y(z)}" stroke="var(--line)"/><text x="${l-8}" y="${Y(z)+4}" text-anchor="end">${(o.fmt||KS)(z)}</text>`;
+ const pas=o.pas||Math.ceil(n/(W<500?6:12));xs.forEach((x,i)=>{let b=0;for(const s of S){const v=s.data[i];g+=`<rect x="${l+i*bw+bw*.12}" y="${Y(b+v)}" width="${bw*.76}" height="${Math.max(0,Y(b)-Y(b+v))}" fill="${s.coul}"/>`;b+=v}
+  if(i%pas===0||i===n-1)g+=`<text x="${l+i*bw+bw/2}" y="${H-10}" text-anchor="middle">${x}</text>`});
+ const leg=S.map(s=>`<span style="display:inline-flex;align-items:center;gap:6px;margin-right:14px"><i style="width:12px;height:12px;border-radius:3px;background:${s.coul};display:inline-block"></i>${s.nom}</span>`).join('');
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" style="font:600 12px/1 var(--body);fill:var(--muted);display:block">${g}</svg><figcaption style="font-size:.9rem;margin-top:6px">${leg}${o.cap?`<br><span style="color:var(--muted)">${o.cap}</span>`:''}</figcaption>`}
+const L_=(...a)=>a.filter(Boolean).map(x=>'<p>'+x+'</p>').join('');const $id=id=>document.getElementById(id),P1=x=>(x*100).toLocaleString('fr-CA',{maximumFractionDigits:2})+'\u00a0%';
+const DUR=M=>{const a=Math.floor(M/12),m=M%12;return(a?a+'\u00a0an'+(a>1?'s':''):'')+(a&&m?' et ':'')+(m?m+'\u00a0mois':'')};
+/* Simulation mois par mois. o : {idx, cap, nc, fee}. goal : arrêt dès que le solde l'atteint. */
+function sim(P,C,r,M,o,goal){const i=Math.pow(Math.max(1+r-o.fee,1e-6),1/12)-1;let b=P,c=P;const ys=[{b,c,m:0}];
+ for(let m=0;m<M;m++){const y=Math.floor(m/12);b*=1+i;
+  if(!o.nc||y<o.nc){let k=C*Math.pow(1+o.idx,y);if(o.cap>0)k=Math.min(k,Math.max(o.cap,C));b+=k;c+=k}
+  if(goal&&b>=goal-.5)return{b,c,ys,hit:m+1};
+  if((m+1)%12===0||m===M-1)ys.push({b,c,m:m+1})}
+ return{b,c,ys,hit:null}}
+function findC(g,P,r,M,o){if(sim(P,0,r,M,o).b>=g)return 0;let lo=0,hi=Math.max(g/M,1);while(sim(P,hi,r,M,o).b<g&&hi<1e9)hi*=2;for(let k=0;k<70;k++){const mid=(lo+hi)/2;sim(P,mid,r,M,o).b>=g?hi=mid:lo=mid}return hi}
+function findR(g,P,C,M,o){if(sim(P,C,0,M,o).b>=g)return 0;let lo=0,hi=.5;if(sim(P,C,hi,M,o).b<g)return null;for(let k=0;k<70;k++){const mid=(lo+hi)/2;sim(P,C,mid,M,o).b>=g?hi=mid:lo=mid}return hi}
+let _mode='proj';
+function calc(){const mode=document.querySelector('input[name=mode]:checked').value,q=$id('quoi').value,ob=mode==='obj';_mode=mode;
+ const o={idx:v('idx')/100,cap:v('cap'),nc:v('nc'),fee:v('fee')/100},inf=v('inf')/100;
+ $id('f_obj').hidden=!ob;$id('f_c').hidden=ob&&q==='cot';$id('f_r').hidden=mode==='comp'||(ob&&q==='taux');$id('f_n').hidden=ob&&q==='duree';$id('f_3').hidden=mode!=='comp';
+ $id('aide').textContent=mode==='proj'?'Combien j\'aurai à la fin ?':ob?'Comment atteindre mon objectif ?':'Quelle différence fait le rendement ?';
+ let P=Math.max(0,v('p0')),C=Math.max(0,v('cm')),r=v('tx')/100,N=Math.min(60,Math.max(1,v('ans')||1)),M=12*N,g=Math.max(0,v('goal'));
+ const L=[],REAL=(b,m)=>b/Math.pow(1+inf,m/12);$id('cards').innerHTML='';$id('cards').hidden=mode!=='comp';$id('kv').hidden=mode==='comp';
+ if(mode==='comp'){const R=[v('t1'),v('t2'),v('t3')].map(x=>x/100),S=R.map(x=>sim(P,C,x,M,o)),cols=['var(--muted)','var(--ink)','var(--red)'];
+  $id('lab').textContent=`Après ${DUR(M)}, avec ${$(P)} au départ et ${$(C)} par mois`;$id('r').textContent='';
+  $id('cards').innerHTML=S.map((s,k)=>`<div class="card"><small>À ${P1(R[k])} par année</small><b>${$(s.b)}</b><span>Intérêts : ${$(s.b-s.c)}</span>${inf?`<small>${$(REAL(s.b,M))} en dollars d'aujourd'hui</small>`:''}</div>`).join('');
+  lineChart('g',[...S.map((s,k)=>({nom:P1(R[k]),coul:cols[k],data:s.ys.map(z=>z.b)})),{nom:'Versé',coul:'var(--line)',tirets:1,data:S[0].ys.map(z=>z.c)}],{xl:i=>i===0?'0':i+' an'+(i>1?'s':''),cap:'Valeur du placement selon le rendement, avant inflation.'});
+  const lo=Math.min(...S.map(s=>s.b)),hi=Math.max(...S.map(s=>s.b));
+  L.push(`Tu verses la même chose dans les trois cas : <strong>${$(S[0].c)}</strong>. L'écart entre le plus bas et le plus haut rendement est de <strong>${$(hi-lo)}</strong> après ${DUR(M)}.`,
+   N>=15?'Plus la durée est longue, plus l\'écart se creuse : les intérêts gagnés rapportent eux-mêmes des intérêts (les intérêts composés).':'Sur une courte durée, l\'écart reste modeste : c\'est surtout ce que tu verses qui compte. Sur 20 ou 30 ans, il devient beaucoup plus grand.',
+   'Un rendement plus élevé vient avec plus de risque : un compte d\'épargne ou un CPG (certificat de placement garanti) rapporte moins, mais ne baisse pas ; des actions peuvent rapporter plus, mais aussi perdre de la valeur certaines années.');
+  $id('th').innerHTML=`<tr><th>Année</th>${R.map(x=>`<th>${P1(x)}</th>`).join('')}<th>Versé</th></tr>`;
+  $id('tb').innerHTML=S[0].ys.slice(1).map((z,k)=>`<tr><td>${DUR(z.m)}</td>${S.map(s=>`<td>${$(s.ys[k+1].b)}</td>`).join('')}<td>${$(z.c)}</td></tr>`).join('');
+  $id('lec').innerHTML=L_(...L);return}
+ let ok=true;
+ if(ob&&q==='cot'){C=findC(g,P,r,M,o);$id('lab').textContent=`Cotisation par mois pour atteindre ${$(g)} en ${DUR(M)}`;$id('r').textContent=C?$2(C):'0 $';
+  L.push(C?`Pour atteindre ${$(g)} en ${DUR(M)} à ${P1(r)}, il faut mettre environ <strong>${$2(C)} par mois</strong>${o.idx?' au départ, puis un peu plus chaque année':''}.`:`Ton montant de départ suffit : à ${P1(r)}, il atteindra ${$(g)} sans nouvelle cotisation.`)}
+ else if(ob&&q==='duree'){const h=sim(P,C,r,1200,o,g).hit;if(!h){ok=false;$id('lab').textContent='Temps nécessaire';$id('r').textContent='Hors d\'atteinte';L.push('Avec ces montants, l\'objectif n\'est pas atteint en 100 ans. Augmente la cotisation, le montant de départ ou le rendement.')}
+  else{M=h;N=Math.ceil(M/12);$id('lab').textContent=`Temps nécessaire pour atteindre ${$(g)}`;$id('r').textContent=DUR(M);L.push(`En mettant ${$(C)} par mois à ${P1(r)}, tu atteins ${$(g)} dans <strong>${DUR(M)}</strong>.`)}}
+ else if(ob&&q==='taux'){const x=findR(g,P,C,M,o);if(x===null){ok=false;$id('lab').textContent='Rendement nécessaire';$id('r').textContent='Plus de 50 %';L.push('Même avec un rendement de 50 % par année, l\'objectif n\'est pas atteint : il faut augmenter la cotisation ou la durée.')}
+  else{r=x;$id('lab').textContent=`Rendement annuel nécessaire${o.fee?' (avant frais)':''} pour atteindre ${$(g)} en ${DUR(M)}`;$id('r').textContent=P1(r);
+   L.push(r===0?'Pas besoin de rendement : ce que tu verses suffit à atteindre l\'objectif.':`Il faut un rendement moyen de <strong>${P1(r)}</strong> par année pendant ${DUR(M)}.`,
+    r>.08?'Un rendement de plus de 8 % par année, pendant longtemps, est rare et vient avec beaucoup de risque. Mettre un peu plus chaque mois, ou se donner plus de temps, est souvent plus réaliste.':r>.04?'C\'est le genre de rendement qu\'on peut espérer à long terme avec une part de placements en actions, avec des hauts et des bas.':r>0?'C\'est un rendement modeste, proche de ce que rapportent des placements à faible risque comme les CPG.':'')}}
+ else{$id('lab').textContent=`Valeur après ${DUR(M)}`}
+ if(!ok){['kv','g','tb','th'].forEach(id=>$id(id).innerHTML='');$id('lec').innerHTML=L_(...L);return}
+ const s=sim(P,C,r,M,o),vers=s.c-P,int=s.b-s.c;if(mode==='proj')$id('r').textContent=$(s.b);
+ $id('kv').innerHTML=`<span>Montant de départ</span><span>${$(P)}</span><span>+ Cotisations versées</span><span>${$(vers)}</span><span>+ Intérêts gagnés${o.fee?' (après frais)':''}</span><span>${$(int)}</span><span class=tot>Valeur finale</span><span class=tot>${$(s.b)}</span>`+(inf?`<span style="color:var(--muted)">En dollars d'aujourd'hui (inflation ${P1(inf)})</span><span style="color:var(--muted)">${$(REAL(s.b,M))}</span>`:'');
+ const Y=s.ys.slice(1);stackBars('g',Y.map(z=>z.m%12?DUR(z.m):String(z.m/12)),[{nom:'Ce que tu as versé (départ + cotisations)',coul:'var(--ink)',data:Y.map(z=>z.c)},{nom:'Intérêts',coul:'var(--red)',data:Y.map(z=>Math.max(0,z.b-z.c))}],{cap:'Valeur à la fin de chaque année (en années).'});
+ if(mode==='proj'||L.length===0){const part=s.b?int/s.b:0;
+  L.push(`Sur ${$(s.b)}, tu auras versé ${$(s.c)} et les intérêts auront ajouté <strong>${$(int)}</strong>, soit ${Math.round(100*part)} % du total.`,
+   int>s.c?'Les intérêts dépassent tout ce que tu as versé : c\'est la force des intérêts composés sur une longue durée.':N<10?'Sur quelques années, c\'est surtout ton effort d\'épargne qui fait grossir le montant. Plus tu laisses le temps travailler, plus la part des intérêts augmente.':'')}
+ else L.push(`Au total, tu auras versé ${$(s.c)}${P?' (montant de départ compris)':''}, et les intérêts ajoutent ${$(int)}.`);
+ if(o.nc&&o.nc<N)L.push(`Tu cotises pendant ${o.nc} an${o.nc>1?'s':''}, puis ton argent continue de fructifier seul pendant ${DUR(M-12*o.nc)}.`);
+ if(o.fee){const s0=sim(P,C,r,M,{...o,fee:0});L.push(`Les frais de ${P1(o.fee)} par année te coûtent environ <strong>${$(s0.b-s.b)}</strong> sur la période. Petits pourcentages, gros montants à long terme.`)}
+ if(inf)L.push(`Avec ${P1(inf)} d'inflation par année, ${$(s.b)} dans ${DUR(M)} auront le même pouvoir d'achat qu'environ <strong>${$(REAL(s.b,M))}</strong> aujourd'hui.`);
+ if(C*12>7000)L.push('Tu verses plus de 7 000 $ par année : si c\'est dans un CELI, vérifie d\'abord tes droits de cotisation.');
+ $id('lec').innerHTML=L_(...L);
+ $id('th').innerHTML=`<tr><th>Fin de</th><th>Versé</th><th>Intérêts</th><th>Valeur</th>${inf?'<th>En $ d\'aujourd\'hui</th>':''}</tr>`;
+ $id('tb').innerHTML=Y.map(z=>`<tr><td>${DUR(z.m)}</td><td>${$(z.c)}</td><td>${$(z.b-z.c)}</td><td>${$(z.b)}</td>${inf?`<td>${$(REAL(z.b,z.m))}</td>`:''}</tr>`).join('');}
+document.getElementById('f').addEventListener('change',calc);
+document.getElementById('f').addEventListener('input',calc);calc();let _rt;addEventListener('resize',()=>{clearTimeout(_rt);_rt=setTimeout(calc,150)});</script></main>
+<footer class="site"><div class="wrap"><p><strong style="color:var(--ink)">Information générale seulement.</strong> Mashi Moushkil n'est ni conseiller financier, ni comptable, ni fiscaliste, ni avocat, et ne vend aucun produit financier. Rien sur ce site n'est un conseil financier, fiscal ou juridique personnalisé. Les règles et les montants changent : vérifie toujours la source officielle. Recherche assistée par IA, chaque chiffre vérifié avant publication.</p>
+<div class="stack" style="gap:6px"><span id="mm-visites" class="chip" hidden></span><span>Contact : <span class="mail">mmoushkil@gmail.com</span></span><span><a href="https://www.youtube.com/@mashimoushkil">YouTube</a> · <a href="https://www.instagram.com/mashimoushkil">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61596326894950">Facebook</a> · <a href="https://www.tiktok.com/@mashimoushkil">TikTok</a></span></div></div></footer>
+<script data-goatcounter="https://mashimoushkil.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>fetch("https://mashimoushkil.goatcounter.com/counter/TOTAL.json").then(r=>r.ok?r.json():null).then(d=>{if(!d)return;const e=document.getElementById("mm-visites");e.textContent=d.count.replace(/[,  ]/g," ")+" visites depuis le lancement";e.hidden=false}).catch(()=>{})</script></body></html>
